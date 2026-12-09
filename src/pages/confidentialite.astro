@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { ENTREPRISE } from '../data/entreprise';
+
+const miseAJour = '8 décembre 2026';
+---
+
+<Base
+  titre="Politique de confidentialité — Gestion Jagster Inc."
+  description="Comment Gestion Jagster Inc. protège les renseignements personnels de ses clients et de ses employés, sur son site web et dans l’application Jagster Pro."
+>
+  <section class="section">
+    <div class="conteneur texte-long">
+      <span class="etiquette">Confidentialité</span>
+      <h1>Politique de confidentialité</h1>
+      <p class="doux">Dernière mise à jour : {miseAJour}</p>
+
+      <div class="carte">
+        <p>
+          {ENTREPRISE.nom} (« Gestion Jagster », « nous ») respecte la vie privée de ses clients, de ses employés et des
+          visiteurs de son site. Cette politique explique quels renseignements personnels nous recueillons, pourquoi, comment
+          nous les protégeons et quels sont vos droits, conformément à la <em>Loi sur la protection des renseignements
+          personnels dans le secteur privé</em> du Québec. Elle s’applique au site gestionjagster.com et à l’application
+          Jagster Pro.
+        </p>
+      </div>
+
+      <h2>1. Responsable de la protection des renseignements personnels</h2>
+      <p>
+        {ENTREPRISE.responsableConfidentialite}, président de {ENTREPRISE.nom}. Pour toute question ou demande :
+        <a href={`mailto:${ENTREPRISE.courriel}`}>{ENTREPRISE.courriel}</a>.
+      </p>
+
+      <h2>2. Le site web</h2>
+      <p>
+        Le site gestionjagster.com ne contient aucun formulaire, ne dépose aucun témoin (cookie) publicitaire ou de suivi et
+        n’utilise aucun outil de mesure d’audience. L’hébergeur du site peut conserver des journaux techniques (adresse IP,
+        date, page demandée) pour assurer son bon fonctionnement et sa sécurité. Si vous nous écrivez ou nous appelez, nous
+        utilisons vos coordonnées seulement pour vous répondre.
+      </p>
+
+      <h2>3. Nos clients</h2>
+      <p>Pour préparer une soumission, réaliser les travaux et facturer, nous recueillons :</p>
+      <ul>
+        <li>votre nom, votre téléphone, votre courriel et l’adresse des travaux;</li>
+        <li>les mesures, notes et photos prises sur le chantier;</li>
+        <li>vos échanges avec nous (questions sur une soumission, acceptation ou refus);</li>
+        <li>les renseignements nécessaires à la facturation et au suivi des paiements.</li>
+      </ul>
+      <p>
+        Chaque soumission vous est envoyée par un lien personnel et secret. Nous notons quand ce lien est ouvert, afin de
+        faire un suivi au bon moment. Nous ne vendons ni ne louons jamais vos renseignements.
+      </p>
+
+      <h2>4. Nos employés (application Jagster Pro)</h2>
+      <p>Pour gérer le travail, les heures et la paie, l’application Jagster Pro recueille :</p>
+      <ul>
+        <li>l’identité, les coordonnées, le métier, les taux horaires, les cartes de compétence et les certifications;</li>
+        <li>les heures travaillées (poinçons) et la position GPS au moment du poinçon, pour confirmer la présence sur le chantier;</li>
+        <li>les trajets pour le calcul du kilométrage, seulement lorsque l’employé active ce suivi;</li>
+        <li>les photos, notes écrites ou vocales, comptes rendus et dépenses que l’employé ajoute;</li>
+        <li>les demandes de congé, les signalements de sécurité et l’identifiant de l’appareil pour les notifications.</li>
+      </ul>
+      <p>
+        Chaque personne voit seulement ce dont elle a besoin selon son rôle (employé, superviseur, administrateur). Les prix
+        et les montants ne sont visibles que par l’administrateur.
+      </p>
+
+      <h2>5. Fournisseurs de services</h2>
+      <p>
+        Nous confions certaines tâches à des fournisseurs reconnus, qui traitent les renseignements seulement pour nous rendre
+        le service :
+      </p>
+      <ul>
+        <li>hébergement de la base de données et des fichiers de l’application (Supabase);</li>
+        <li>distribution de l’application, de ses pages web et de ses notifications (Expo);</li>
+        <li>
+          intelligence artificielle (Anthropic) pour lire les factures de magasin, préparer des listes de matériel et faire
+          fonctionner l’assistant de l’application;
+        </li>
+        <li>hébergement du site web et envoi de courriels.</li>
+      </ul>
+      <p>
+        Ces renseignements peuvent être hébergés à l’extérieur du Québec, notamment aux États-Unis. Avant de les confier à
+        un fournisseur, nous nous assurons qu’ils bénéficient d’une protection adéquate.
+      </p>
+
+      <h2>6. Conservation et sécurité</h2>
+      <p>
+        Nous conservons les renseignements le temps nécessaire aux fins prévues, et au moins aussi longtemps que l’exigent
+        les lois fiscales (généralement six ans pour les documents comptables). L’accès est protégé par mot de passe,
+        limité selon le rôle de chacun, et les échanges sont chiffrés.
+      </p>
+
+      <h2>7. Vos droits</h2>
+      <p>
+        Vous pouvez demander l’accès à vos renseignements personnels, leur correction ou leur retrait lorsque la loi le
+        permet, et retirer votre consentement. Écrivez à <a href={`mailto:${ENTREPRISE.courriel}`}>{ENTREPRISE.courriel}</a> ;
+        nous répondons dans les 30 jours. Si vous n’êtes pas satisfait de notre réponse, vous pouvez vous adresser à la
+        Commission d’accès à l’information du Québec.
+      </p>
+
+      <h2>8. Incident de confidentialité</h2>
+      <p>
+        En cas d’incident présentant un risque de préjudice sérieux, nous avisons les personnes concernées et la Commission
+        d’accès à l’information, comme le prévoit la loi.
+      </p>
+
+      <h2>9. Modifications</h2>
+      <p>
+        Nous pouvons mettre cette politique à jour. La date de la dernière mise à jour est indiquée en haut de la page.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .texte-long {
+    max-width: 780px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin-top: 40px;
+    color: var(--vert);
+  }
+  .doux {
+    color: var(--texte-doux);
+  }
+  ul {
+    padding-left: 1.2em;
+    margin: 0 0 1em;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+  .carte {
+    margin: 20px 0 8px;
+    border-left: 6px solid var(--beige);
+  }
+</style>

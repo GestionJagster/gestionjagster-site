@@ -1,0 +1,143 @@
+/* Gestion Jagster — mêmes couleurs que Jagster Pro et ses soumissions et factures */
+:root {
+  --vert: #1d3423; /* vert forêt du logo */
+  --vert-clair: #2c4a35;
+  --beige: #a89d7f; /* beige du taureau */
+  --beige-clair: #e9e4d6;
+  --fond: #f4f2ec;
+  --carte: #ffffff;
+  --texte: #1b231d;
+  --texte-doux: #6b6a5e;
+  --bordure: #e2ddcf;
+
+  --rayon: 18px;
+  --rayon-bouton: 16px;
+  --ombre: 0 3px 14px rgba(29, 52, 35, 0.08);
+  --largeur: 1080px;
+  --police: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  color: var(--texte);
+  background: var(--fond);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--vert);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.etiquette {
+  display: inline-block;
+  color: var(--beige);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 28px;
+  box-shadow: var(--ombre);
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 28px;
+  border-radius: var(--rayon-bouton);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.bouton:hover {
+  opacity: 0.88;
+}
+
+.bouton-plein {
+  background: var(--vert);
+  color: #fff;
+}
+
+.bouton-beige {
+  background: var(--beige-clair);
+  color: var(--vert);
+}
+
+.bouton-contour {
+  border: 2px solid var(--vert);
+  color: var(--vert);
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 17px;
+  }
+  .section {
+    padding: 52px 0;
+  }
+  .carte {
+    padding: 22px;
+  }
+}

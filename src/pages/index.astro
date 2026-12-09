@@ -1,0 +1,283 @@
+---
+import Base from '../layouts/Base.astro';
+import { ENTREPRISE, SERVICES } from '../data/entreprise';
+
+// Emplacements pour les photos de réalisations (avant et après) : Marc-Olivier fournira ses photos.
+const realisations = ['Salle de bain', 'Cuisine', 'Maison mobile'];
+---
+
+<Base
+  titre="Gestion Jagster Inc. — Rénovation et construction"
+  description="Gestion Jagster Inc., entrepreneur général en rénovation en tout genre, y compris les maisons mobiles. Licence RBQ 5847-7928-01. Soumission détaillée et suivi de chantier."
+>
+  <!-- Bandeau d'accueil -->
+  <section class="accueil">
+    <div class="conteneur accueil-grille">
+      <div>
+        <span class="etiquette">Entrepreneur général</span>
+        <h1>Rénovation en tout genre, bien faite et bien gérée.</h1>
+        <p class="accueil-texte">
+          {ENTREPRISE.nom} rénove maisons, condos et maisons mobiles : de la petite réparation au projet complet, avec une
+          soumission claire, un chantier organisé et une facture sans surprise.
+        </p>
+        <div class="accueil-boutons">
+          <a class="bouton bouton-beige" href="#contact">Demander une soumission</a>
+          <a class="bouton bouton-contour-clair" href={`tel:${ENTREPRISE.telephoneLien}`}>Appeler {ENTREPRISE.telephone}</a>
+        </div>
+        <p class="accueil-rbq">Licence RBQ {ENTREPRISE.rbq}</p>
+      </div>
+      <div class="accueil-logo">
+        <img src="/images/logo.svg" alt="Gestion Jagster — Rénovation, construction, immobilier" width="420" height="362" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="conteneur">
+      <span class="etiquette">Nos services</span>
+      <h2>Ce que nous faisons</h2>
+      <div class="grille-services">
+        {
+          SERVICES.map((s) => (
+            <article class="carte service">
+              <h3>{s.titre}</h3>
+              <p>{s.texte}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Façon de travailler -->
+  <section class="section section-blanche">
+    <div class="conteneur">
+      <span class="etiquette">Notre façon de travailler</span>
+      <h2>Simple et transparent, du début à la fin</h2>
+      <div class="grille-etapes">
+        <div class="etape">
+          <span class="etape-num">1</span>
+          <h3>Visite et soumission</h3>
+          <p>On visite, on mesure, puis vous recevez une soumission détaillée par courriel, à consulter et accepter en ligne.</p>
+        </div>
+        <div class="etape">
+          <span class="etape-num">2</span>
+          <h3>Chantier organisé</h3>
+          <p>Une équipe planifiée, un responsable de chantier et un suivi des travaux, des achats et des heures.</p>
+        </div>
+        <div class="etape">
+          <span class="etape-num">3</span>
+          <h3>Facture claire</h3>
+          <p>Une facture détaillée, payable par virement Interac ou par chèque, sans frais cachés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réalisations (photos à venir) -->
+  <section class="section">
+    <div class="conteneur">
+      <span class="etiquette">Réalisations</span>
+      <h2>Avant et après</h2>
+      <div class="grille-realisations">
+        {
+          realisations.map((r) => (
+            <figure class="carte realisation">
+              <div class="photos">
+                <div class="photo-vide">Avant</div>
+                <div class="photo-vide">Après</div>
+              </div>
+              <figcaption>{r}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="note">Photos de nos chantiers à venir.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section-blanche" id="contact">
+    <div class="conteneur">
+      <div class="carte contact">
+        <div>
+          <span class="etiquette">Nous joindre</span>
+          <h2>Parlons de votre projet</h2>
+          <p>Décrivez vos travaux par courriel ou appelez-nous : on vous revient rapidement pour planifier une visite.</p>
+        </div>
+        <div class="contact-boutons">
+          <a class="bouton bouton-plein" href={`mailto:${ENTREPRISE.courriel}?subject=Demande%20de%20soumission`}>
+            Écrire à {ENTREPRISE.courriel}
+          </a>
+          <a class="bouton bouton-contour" href={`tel:${ENTREPRISE.telephoneLien}`}>Appeler {ENTREPRISE.telephone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .accueil {
+    background: var(--vert);
+    color: #fff;
+    padding: 64px 0 80px;
+  }
+  .accueil-grille {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+  .accueil-texte {
+    color: var(--beige-clair);
+    font-size: 1.15rem;
+    max-width: 560px;
+  }
+  .accueil-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 28px 0 18px;
+  }
+  .bouton-contour-clair {
+    border: 2px solid var(--beige);
+    color: #fff;
+  }
+  .accueil-rbq {
+    color: var(--beige);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .accueil-logo img {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .section-blanche {
+    background: var(--carte);
+  }
+
+  .grille-services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .service {
+    border-top: 6px solid var(--beige);
+    min-height: 190px;
+  }
+  .service p {
+    color: var(--texte-doux);
+    margin: 0;
+  }
+
+  .grille-etapes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .etape-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background: var(--vert);
+    color: var(--beige-clair);
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .etape p {
+    color: var(--texte-doux);
+  }
+
+  .grille-realisations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .realisation {
+    margin: 0;
+    padding: 14px;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photo-vide {
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    background: var(--beige-clair);
+    color: var(--texte-doux);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  figcaption {
+    font-weight: 700;
+    padding: 12px 4px 2px;
+  }
+  .note {
+    color: var(--texte-doux);
+    margin-top: 16px;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    align-items: center;
+    border-left: 8px solid var(--vert);
+    padding: 40px;
+  }
+  .contact-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .accueil-grille,
+    .contact {
+      grid-template-columns: 1fr;
+    }
+    .accueil-logo {
+      order: -1;
+    }
+    .accueil-logo img {
+      max-width: 240px;
+    }
+    .grille-services,
+    .grille-etapes,
+    .grille-realisations {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .accueil {
+      padding: 36px 0 56px;
+    }
+    .accueil-boutons .bouton,
+    .contact-boutons .bouton {
+      width: 100%;
+    }
+    .contact {
+      padding: 26px;
+    }
+  }
+</style>
